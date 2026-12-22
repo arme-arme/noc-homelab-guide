@@ -61,6 +61,8 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 
 Most commands were run automatically, exactly as written here, in a real unprivileged Debian 13 container with Docker inside. The Proxmox commands (`pct`, `pveam` and so on) were replaced by stand-ins, so a real Proxmox host can still behave differently.
 
+The riskiest part was also tried on my own server, with Proxmox 9.3.1: Docker and the dashboard's backend ran in a temporary unprivileged container with the same `nesting` and `keyctl` settings. That container has been deleted again.
+
 | Tested this way | Not tested |
 |---|---|
 | Steps 1 to 4 in the Proxmox shell and the container | Everything in PowerShell |
