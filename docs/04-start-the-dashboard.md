@@ -65,17 +65,19 @@ Still in the container. **Replace the address in the first line** with your `NOC
 ```bash
 NOC_IP=192.0.2.50
 cd /opt/noc
+(
 umask 077
 cat > .env <<ENV
 NOC_SECRET_KEY=$(openssl rand -hex 32)
 NOC_ALLOWED_HOSTS=$NOC_IP, noc
 ENV
+)
 ls -l .env
 ```
 
 | Line | Why |
 |---|---|
-| `umask 077` | New files can be read by their owner only. `ls` should show `-rw-------` |
+| `umask 077` | New files can be read by their owner only. The brackets limit this to these lines. `ls` should show `-rw-------` |
 | `NOC_SECRET_KEY` | 32 random bytes that encrypt saved logins for other services. It is made on the server, so nobody else has ever seen it |
 | `NOC_ALLOWED_HOSTS` | The addresses you may type into the browser. All others are refused, which stops a trick where a malicious website uses your browser to reach devices at home (DNS rebinding) |
 

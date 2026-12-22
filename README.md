@@ -2,7 +2,7 @@
 
 I'm building a network operations dashboard for my home network: which devices are online, how the connection is doing, and alerts when something breaks. This repository documents how I install it on my [Proxmox home lab](https://github.com/arme-arme/proxmox-homelab), one command at a time, and why each step is there.
 
-> **Status (December 2026):** the guide is written and its commands are tested in a throwaway environment, but **not run on my server yet**. The [results table](#results-on-my-server) shows what has really been done.
+> **Status (December 2026):** the guide is written and its commands are tested in a throwaway environment, and I'm now running it on my server. The [results table](#results-on-my-server) shows what has really been done.
 
 ## What it becomes
 
@@ -55,7 +55,8 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 
 | Step | Result |
 |---|---|
-| 1 to 7 | Not done yet |
+| 2 | The first try failed because of a [template for the wrong processor](docs/02-create-the-container.md#what-went-wrong-on-my-server). The command is corrected |
+| The rest | Not confirmed yet |
 
 ## What was tested before
 

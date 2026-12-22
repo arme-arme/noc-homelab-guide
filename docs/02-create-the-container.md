@@ -9,12 +9,12 @@ A template is a small, ready-made Debian system that Proxmox unpacks into the ne
 <!-- run: host -->
 ```bash
 pveam update
-TEMPLATE=$(pveam available --section system | awk '/debian-13-standard/ {print $2}' | sort -V | tail -n 1)
+TEMPLATE=$(pveam available --section system | awk '/debian-13-standard.*_amd64/ {print $2}' | sort -V | tail -n 1)
 echo "$TEMPLATE"
 pveam download local "$TEMPLATE"
 ```
 
-`echo` should show a name like `debian-13-standard_13.1-2_amd64.tar.zst`. If it shows an empty line, stop: your Proxmox version doesn't offer Debian 13. If the template is already there, the download says so, which is fine.
+`echo` should show a name like `debian-13-standard_13.6-1_amd64.tar.zst`. It must contain **`amd64`**, the name for ordinary Intel and AMD processors. Proxmox also offers `arm64` templates, for a different kind of processor. If you see an empty line, stop: your Proxmox version doesn't offer Debian 13 for `amd64`. If the template is already there, the download says so, which is fine.
 
 ## Create it
 
@@ -65,6 +65,19 @@ pct exec $CTID -- getent hosts deb.debian.org
 | An address and `deb.debian.org` | Network, router and DNS work |
 
 If the last one stays empty, wait ten seconds and try again. If it is still empty, check `GATEWAY` with `pct config $CTID`.
+
+## What went wrong on my server
+
+The first version of this page looked for the newest Debian 13 template without checking the processor type. `arm64` comes after `amd64` in the alphabet, so it picked the wrong one. The container was created, but didn't start:
+
+```text
+Detected container architecture: arm64
+Failed to spawn container "150"
+```
+
+An Intel processor can't run programs made for ARM. The fix is the `_amd64` in the command above. My tests had missed it because their made-up template list contained no `arm64`; now it does.
+
+If this happened to you, remove the broken container as described below, and run this page again from the top. The unused template can be deleted under **local → CT Templates**.
 
 ## Undo
 
