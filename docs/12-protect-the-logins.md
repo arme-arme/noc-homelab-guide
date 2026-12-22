@@ -55,3 +55,5 @@ Test this in a private window too.
 
 - **A different password for each page,** in a password manager. Then one leaked password opens one door.
 - **Test every lock without a key.** A page that opens in your own browser may only remember you.
+
+Next: [13. Connect AdGuard Home](13-connect-adguard-home.md)

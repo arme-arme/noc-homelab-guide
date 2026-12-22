@@ -35,6 +35,7 @@ Two Docker containers run inside one Proxmox container (LXC). Only Caddy can be 
 | [10. Connect Proxmox, read-only](docs/10-connect-proxmox.md) | See the server and its containers in the dashboard | Proxmox shell, browser |
 | [11. Connect Tailscale, read-only](docs/11-connect-tailscale.md) | See the devices and routes of your Tailscale network | Browser |
 | [12. Protect the other logins](docs/12-protect-the-logins.md) | A second factor for Proxmox, and a password for the start page | Browser, phone |
+| [13. Connect AdGuard Home](docs/13-connect-adguard-home.md) | See how many DNS queries are made and blocked | Browser |
 
 Plan about an hour. Steps 1 to 4 have to be done in order.
 
@@ -70,6 +71,9 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 | 10 | Connected. The dashboard lists all five containers of the server |
 | 11 | Connected |
 | 12 | Done. Proxmox asks for the second factor, tested in a private window. Homepage asks for its password. **Not tested:** a login with a recovery key, and removing the second factor in the shell |
+| 13 | Connected, and the first reading worked |
+
+With all three systems connected and version 0.9.0 running for 5 hours, none of the 16 background jobs had failed once. The database was 5.3 MB, and 13.1 GB of the disk were free.
 
 ## What was tested before
 
