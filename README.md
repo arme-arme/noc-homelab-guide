@@ -57,7 +57,9 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 |---|---|
 | 2 | The first try failed because of a [template for the wrong processor](docs/02-create-the-container.md#what-went-wrong-on-my-server). The command is corrected |
 | 1 to 4 | Done on 22 December 2026. The website works |
-| 5 to 7 | In progress |
+| 5 | Done. Remote access needed no change, because Tailscale already passed on my home network |
+| 6 | Done. The backend answers only inside the container, isn't root and can't change its program. Both parts came back by themselves after a restart. The container used 189 MB of its 1.5 GB of memory and 1.4 GB of disk |
+| 7 | In progress |
 
 ## What was tested before
 

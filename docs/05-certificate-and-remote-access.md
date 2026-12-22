@@ -52,7 +52,9 @@ sysctl net.ipv4.ip_forward
 
 `AdvertiseRoutes` lists the current addresses, or `null` if there are none. The second line must end with `1`, which allows the host to pass on traffic. If it is `0`, follow [Tailscale's guide](https://tailscale.com/docs/features/subnet-routers) first.
 
-Now add the dashboard. **This command replaces the whole list**, so include every address from above, separated by commas:
+**If the list already contains your whole home network** (an address ending in `.0/24`), the dashboard is included. Skip the next command and go to the test. Your devices on Tailscale can then reach everything at home, not only the dashboard.
+
+Otherwise add the dashboard. **This command replaces the whole list**, so include every address from above, separated by commas:
 
 <!-- run: skip -->
 ```bash
