@@ -32,6 +32,7 @@ Two Docker containers run inside one Proxmox container (LXC). Only Caddy can be 
 | [7. Backups, updates and undo](docs/07-look-after-it.md) | Keep it healthy, go back, or remove it | Proxmox shell |
 | [8. First scan and monitoring](docs/08-first-scan-and-monitoring.md) | Find the devices at home and watch whether they answer | Browser |
 | [9. Messages and heartbeat](docs/09-messages-and-heartbeat.md) | Hear about a problem on the phone, even if the server itself fails | Browser, phone |
+| [10. Connect Proxmox, read-only](docs/10-connect-proxmox.md) | See the server and its containers in the dashboard | Proxmox shell, browser |
 
 Plan about an hour. Steps 1 to 4 have to be done in order.
 
@@ -63,7 +64,8 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 | 6 | Done. The backend answers only inside the container, isn't root and can't change its program. Both parts came back by themselves after a restart. The container used 189 MB of its 1.5 GB of memory and 1.4 GB of disk |
 | 7 | Updated three times on the same day, the last time straight to version 0.9.0, which skipped several versions in between. Each time the new version made a backup, converted the database and started in about 5 seconds. Making and deleting snapshots works, and there is one from right before the last update. A Proxmox backup to the external disk took 26 seconds and 538 MB, while the dashboard kept running. A backup every night at 04:00 is set up, but hasn't run yet. **Not tested with this container:** going back to a snapshot, and restoring the Proxmox backup |
 | 8 | Done. Three scans, 5 minutes apart, got 11, 10 and 11 answers and found 11 devices, none of them twice. Scans now run every 30 minutes, and monitoring is on |
-| 9 | **Set up, being tested.** At first a device went offline and no message came, because the [topic hadn't been saved](docs/09-messages-and-heartbeat.md#what-went-wrong-on-my-server). Whether the messages of the dashboard and of the heartbeat service reach the phone isn't confirmed yet. A real failure of the router, the server or the internet connection hasn't been tried |
+| 9 | Done, after a first try without a [saved topic](docs/09-messages-and-heartbeat.md#what-went-wrong-on-my-server). A container was shut down as a test: the offline message came after 6 minutes, and the online message within about a minute of starting it again. With only the dashboard's backend stopped, the heartbeat service warned my phone too. **Not tested:** a failure of the router, the internet connection or the whole server |
+| 10 | Connected. The dashboard lists all five containers of the server |
 
 ## What was tested before
 

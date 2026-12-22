@@ -68,4 +68,6 @@ The message about the router can usually only be sent once the connection is bac
 | Router or internet | A warning from the heartbeat service after about 6 minutes. The dashboard's own messages follow when the connection is back |
 | Server without power | A warning from the heartbeat service after about 6 minutes, and nothing from the dashboard |
 
-This table follows from how it is built. I haven't switched off my router to try it.
+The first row was tested with a container that was shut down. For the heartbeat, only the dashboard's backend was stopped, and the warning reached my phone. The rest follows from how it is built: the router and the whole server haven't been switched off to try it.
+
+Next: [10. Connect Proxmox, read-only](10-connect-proxmox.md)
