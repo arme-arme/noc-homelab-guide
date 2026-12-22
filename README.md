@@ -60,7 +60,7 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 | 1 to 4 | Done on 22 December 2026. The website works |
 | 5 | Done. Remote access needed no change, because Tailscale already passed on my home network |
 | 6 | Done. The backend answers only inside the container, isn't root and can't change its program. Both parts came back by themselves after a restart. The container used 189 MB of its 1.5 GB of memory and 1.4 GB of disk |
-| 7 | Updated twice on the same day. Each time the new version made a backup, converted the database and started in about 5 seconds. Making and deleting snapshots works, and there is one from before each update. A Proxmox backup to the external disk took 26 seconds and 538 MB, while the dashboard kept running. **Not tested with this container:** going back to a snapshot, and restoring the Proxmox backup |
+| 7 | Updated three times on the same day, the last time straight to version 0.9.0, which skipped several versions in between. Each time the new version made a backup, converted the database and started in about 5 seconds. Making and deleting snapshots works. A Proxmox backup to the external disk took 26 seconds and 538 MB, while the dashboard kept running. **Not tested with this container:** going back to a snapshot, and restoring the Proxmox backup |
 | 8 | Done. Three scans, 5 minutes apart, got 11, 10 and 11 answers and found 11 devices, none of them twice. Scans now run every 30 minutes, and monitoring is on |
 
 ## What was tested before
@@ -74,7 +74,7 @@ The riskiest part was also tried on my own server, with Proxmox 9.3.1: Docker an
 | Steps 1 to 4 in the Proxmox shell and the container | Everything in PowerShell |
 | Exporting the certificate | Trusting it in Windows, and Tailscale |
 | The checks in step 6, including the restart | Creating the account in the browser as part of this guide |
-| Making a dashboard backup, and updating from the first version to the second | Going back to a snapshot, `vzdump`, updating Docker, and removing everything |
+| Making a dashboard backup, updating with monitoring switched on, and going back to the snapshot. Devices, settings and login stayed the same both times | Going back to a snapshot on a real Proxmox host, `vzdump`, updating Docker, and removing everything |
 
 Restoring a dashboard backup and resetting the password are tested separately, with the same commands, in the dashboard's own tests.
 
