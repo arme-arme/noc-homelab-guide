@@ -148,6 +148,20 @@ pct start $CTID
 
 This also returns the data to that moment. After a few good days, delete the snapshot, because it grows with every change: `pct delsnapshot $CTID <snapshot name>`
 
+## Keep an eye on the disk
+
+When I made a snapshot, Proxmox warned that the `sum of all thin volume sizes` is larger than the disk pool. That is normal for `local-lvm`: a container's 16 GB are a promise, and space is only used once something is written. But if all containers together fill the pool, writing fails in **all** of them, and data can be damaged.
+
+Snapshots use this up quietly, because they keep the old version of everything that changes. Check it now and then in the **Proxmox shell**:
+
+<!-- run: skip -->
+```bash
+lvs -o lv_name,lv_size,data_percent,metadata_percent pve/data
+pct listsnapshot $CTID
+```
+
+`Data%` and `Meta%` show how full the pool really is. Above about 80%, delete old snapshots or make room. One or two snapshots per container are enough: a snapshot is for undoing the last change, and a backup on another disk is for everything else.
+
 ## Update Docker
 
 After a snapshot, inside the container:

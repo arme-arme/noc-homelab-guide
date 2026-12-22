@@ -59,7 +59,7 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 | 1 to 4 | Done on 22 December 2026. The website works |
 | 5 | Done. Remote access needed no change, because Tailscale already passed on my home network |
 | 6 | Done. The backend answers only inside the container, isn't root and can't change its program. Both parts came back by themselves after a restart. The container used 189 MB of its 1.5 GB of memory and 1.4 GB of disk |
-| 7 | Updated twice on the same day. Each time the new version made a backup, converted the database and started in about 5 seconds. Making and going back to a snapshot, a backup to another disk and restoring one are still open |
+| 7 | Updated twice on the same day. Each time the new version made a backup, converted the database and started in about 5 seconds. Making and deleting snapshots works, and there is one from before each update. Going back to one, a backup to another disk and restoring one are still open |
 
 ## What was tested before
 
