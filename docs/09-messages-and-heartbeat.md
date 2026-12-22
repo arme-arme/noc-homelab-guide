@@ -1,0 +1,60 @@
+# 9. Messages and heartbeat
+
+[Back to overview](../README.md) · This happens in the **browser** and on the **phone**. It needs version 0.9.0 of the dashboard, and monitoring from [step 8](08-first-scan-and-monitoring.md) switched on.
+
+There are two different problems, and each needs its own answer:
+
+| What fails | Who can tell you |
+|---|---|
+| A device or a service at home | The dashboard, with a message through ntfy |
+| The router, the internet connection or the server | Only something outside your home. The dashboard can't send anything then |
+
+## Messages on the phone
+
+[ntfy](https://ntfy.sh) is an app that shows messages sent to a *topic*. The dashboard sends to the topic, and the phone listens to it.
+
+1. Make up a **long, random** topic name, for example with a password generator.
+2. Install the ntfy app on the phone and subscribe to that topic.
+3. In the dashboard, open **Alerts**, then **Set up alerts**, then **Add ntfy**.
+4. Enter the server and the topic. `https://ntfy.sh` is the free public one.
+5. Under **Send**, keep **Warnings and critical alerts**, and choose **Add ntfy**.
+6. Choose **Send test**. The message has to arrive **on the phone**. The dashboard can only see that the ntfy server accepted it.
+
+**The topic is a password.** On the public server, everybody who knows it can read the messages and send false ones. Don't put it in a repository, a screenshot or a chat. The dashboard stores it encrypted and never shows it again.
+
+The messages contain names and addresses of devices, and the ntfy server can see them. If that bothers you, run your own ntfy server.
+
+## Heartbeat
+
+The dashboard calls an address outside your home every minute. When the calls stop, the service behind it warns you. It is the silence that raises the alarm, so it also works if the server has no power.
+
+I use [Healthchecks.io](https://healthchecks.io), but any similar service works.
+
+1. Create an account there and add a check.
+2. Set the period to **1 minute** and the grace time to **5 minutes**. A restart or an update then doesn't raise an alarm.
+3. Choose how it should warn you. It must not depend on anything at home. Email or an app on a phone with mobile data is fine.
+4. Copy the ping address of the check.
+5. In the dashboard, in **Set up alerts**, find **Heartbeat**. Paste the address into **Address to call** and choose **Save heartbeat**.
+
+You should see `Saved. The first call worked.`, and the check at the other service should turn green. The address contains a key, so treat it like the topic.
+
+**When you switch the server off on purpose for longer,** pause the check first.
+
+## Mark the router
+
+Open the router under **Devices**, edit it, and switch on **This is my router**. This does two things:
+
+- A failure of the router becomes a critical alert.
+- While it is offline, there are no messages about all the other devices. One cause, one message.
+
+The message about the router can usually only be sent once the connection is back, because it needs that connection. During the failure, it is the heartbeat that warns you.
+
+## What a failure looks like
+
+| Failure | What to expect |
+|---|---|
+| One device or service | A message after the failed checks and the waiting time of its rule |
+| Router or internet | A warning from the heartbeat service after about 6 minutes. The dashboard's own messages follow when the connection is back |
+| Server without power | A warning from the heartbeat service after about 6 minutes, and nothing from the dashboard |
+
+This table follows from how it is built. I haven't switched off my router to try it.

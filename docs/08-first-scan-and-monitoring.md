@@ -56,6 +56,8 @@ A device can answer a ping while the program on it has crashed. Open **Services*
 
 ## What it can't tell you
 
-- **It doesn't send me messages yet.** Version 0.9.0 can, but I haven't set that up on my server. I'll describe it here once it works.
-- **It runs on the server it watches.** If the server or the router fails, no message can get out. That needs something outside my home that notices the silence, which I'll set up together with the messages.
+- **It only tells you if you look.** Messages on the phone are [step 9](09-messages-and-heartbeat.md).
+- **It runs on the server it watches.** If the server or the router fails, no message can get out. The heartbeat in step 9 is for that.
 - **It doesn't show how much data each device uses.** The router would have to report that.
+
+Next: [9. Messages and heartbeat](09-messages-and-heartbeat.md)
