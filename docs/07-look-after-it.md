@@ -56,24 +56,92 @@ There is no "forgot password" link on the page. Access to the server is the proo
 
 ## Update the dashboard
 
-Download the new package as in step 4. Then, in the **Proxmox shell**, make a snapshot first:
+An update brings new programs **and** a new `docker-compose.yml`. Both have to be replaced together: the file decides which rights the programs get, and a new version may need other ones. Your account, data and `.env` stay.
 
-<!-- run: host -->
-```bash
-pct snapshot $CTID before_update
+**1. Download**, on the PC in PowerShell. The old file has to go first, because the download doesn't overwrite it:
+
+<!-- run: skip -->
+```powershell
+Remove-Item noc-proxmox.tar -ErrorAction SilentlyContinue
 ```
 
-Copy the files into the container and load them as in step 4, but **skip "Write the settings"**: the key must stay. Then start it again with `docker compose up -d --wait --no-build`.
+<!-- run: skip -->
+```powershell
+gh run download --repo arme-arme/network-operations-dashboard --name noc-proxmox
+```
 
-If the new version doesn't work:
+<!-- run: skip -->
+```powershell
+scp noc-proxmox.tar root@192.0.2.10:/root/
+```
+
+**2. Check it**, in the **Proxmox shell** (`root@pve`), with your container's number:
+
+<!-- run: update-host -->
+```bash
+CTID=150
+cd /root
+tar -xf noc-proxmox.tar
+cd noc
+sha256sum --check SHA256SUMS
+echo "installed: $(pct exec $CTID -- cat /opt/noc/VERSION)   new: $(cat VERSION)"
+```
+
+Every line should end with `OK`, and the two versions should differ. If they are the same, the old file was copied again.
+
+**3. Make a snapshot**, so that everything can be undone:
+
+<!-- run: update-host -->
+```bash
+pct snapshot $CTID before_update_$(date +%Y%m%d_%H%M)
+pct listsnapshot $CTID
+```
+
+**4. Copy the files into the container:**
+
+<!-- run: update-host -->
+```bash
+for file in noc-images.tar.gz docker-compose.yml VERSION; do
+  pct push $CTID $file /opt/noc/$file
+done
+```
+
+The dashboard keeps running with the old version during this.
+
+**5. Start the new version**, **inside the container** (`pct enter $CTID`, then `root@noc`):
+
+<!-- run: update-container -->
+```bash
+cd /opt/noc
+gunzip -c noc-images.tar.gz | docker load
+rm noc-images.tar.gz
+docker compose up -d --wait --no-build
+docker compose ps
+```
+
+The page is gone for a few seconds. If the new version needs a different database, it first makes a backup and then converts it.
+
+**6. Check it**, still inside the container:
+
+<!-- run: update-container -->
+```bash
+cd /opt/noc
+docker compose exec -T backend noc list-backups
+docker compose exec -T backend stat -c %u /proc/1
+docker compose logs --tail 20 backend
+```
+
+You should see a `pre-migration` backup if the database was converted, then `10001`, and no errors in the log. Then reload the page in the browser. Your login should still work.
+
+**If the new version doesn't work**, go back in the Proxmox shell, with the name from `pct listsnapshot`:
 
 <!-- run: skip -->
 ```bash
-pct rollback $CTID before_update
+pct rollback $CTID <snapshot name>
 pct start $CTID
 ```
 
-This also returns the data to that moment. When the new version works, delete the snapshot, because it grows with every change: `pct delsnapshot $CTID before_update`
+This also returns the data to that moment. After a few good days, delete the snapshot, because it grows with every change: `pct delsnapshot $CTID <snapshot name>`
 
 ## Update Docker
 

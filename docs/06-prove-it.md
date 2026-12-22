@@ -26,14 +26,14 @@ Test-NetConnection 192.0.2.50 -Port 8000
 ```bash
 cd /opt/noc
 ss -tlnp | grep 8000
-docker compose exec -T backend id -u
+docker compose exec -T backend stat -c %u /proc/1
 docker compose exec -T backend touch /app/test || echo "refused, as it should be"
 ```
 
 | You should see | It proves |
 |---|---|
 | `127.0.0.1:8000` | The backend can't be reached from the network |
-| `10001` | It doesn't run as root, not even inside its own container |
+| `10001` | The running program isn't root, not even inside its own container. `/proc/1` is its main process |
 | `Read-only file system` | A break-in can't change the program |
 
 ## A restart

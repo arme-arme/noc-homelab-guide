@@ -56,7 +56,8 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 | Step | Result |
 |---|---|
 | 2 | The first try failed because of a [template for the wrong processor](docs/02-create-the-container.md#what-went-wrong-on-my-server). The command is corrected |
-| The rest | Not confirmed yet |
+| 1 to 4 | Done on 22 December 2026. The website works |
+| 5 to 7 | In progress |
 
 ## What was tested before
 
@@ -69,7 +70,7 @@ The riskiest part was also tried on my own server, with Proxmox 9.3.1: Docker an
 | Steps 1 to 4 in the Proxmox shell and the container | Everything in PowerShell |
 | Exporting the certificate | Trusting it in Windows, and Tailscale |
 | The checks in step 6, including the restart | Creating the account in the browser as part of this guide |
-| Making a dashboard backup | Going back to a snapshot, `vzdump`, updating Docker, and removing everything |
+| Making a dashboard backup, and updating from the first version to the second | Going back to a snapshot, `vzdump`, updating Docker, and removing everything |
 
 Restoring a dashboard backup and resetting the password are tested separately, with the same commands, in the dashboard's own tests.
 
