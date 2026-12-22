@@ -6,11 +6,16 @@ The programs aren't built on the server, because that needs more memory than the
 
 ## Download the package
 
-On the **PC**, in PowerShell. The first line needs the [GitHub command line](https://cli.github.com) and access to the private repository. Replace the address in the second line with the one of your Proxmox server.
+On the **PC**, in PowerShell. This needs the [GitHub command line](https://cli.github.com) and access to the private repository. The first line finds the newest build that passed all tests, the second downloads it. Without the first, GitHub's tool may pick an older build. Replace the address in the third line with the one of your Proxmox server.
 
 <!-- run: skip -->
 ```powershell
-gh run download --repo arme-arme/network-operations-dashboard --name noc-proxmox
+$run = gh run list --repo arme-arme/network-operations-dashboard --workflow proxmox.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId'
+```
+
+<!-- run: skip -->
+```powershell
+gh run download $run --repo arme-arme/network-operations-dashboard --name noc-proxmox
 ```
 
 <!-- run: skip -->

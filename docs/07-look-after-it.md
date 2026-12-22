@@ -67,7 +67,12 @@ Remove-Item noc-proxmox.tar -ErrorAction SilentlyContinue
 
 <!-- run: skip -->
 ```powershell
-gh run download --repo arme-arme/network-operations-dashboard --name noc-proxmox
+$run = gh run list --repo arme-arme/network-operations-dashboard --workflow proxmox.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId'
+```
+
+<!-- run: skip -->
+```powershell
+gh run download $run --repo arme-arme/network-operations-dashboard --name noc-proxmox
 ```
 
 <!-- run: skip -->
