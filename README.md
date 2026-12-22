@@ -1,0 +1,77 @@
+# Installing a network dashboard on Proxmox
+
+I'm building a network operations dashboard for my home network: which devices are online, how the connection is doing, and alerts when something breaks. This repository documents how I install it on my [Proxmox home lab](https://github.com/arme-arme/proxmox-homelab), one command at a time, and why each step is there.
+
+> **Status (December 2026):** the guide is written and its commands are tested in a throwaway environment, but **not run on my server yet**. The [results table](#results-on-my-server) shows what has really been done.
+
+## What it becomes
+
+```mermaid
+flowchart LR
+    PC[My PC] -- HTTPS --> C
+    Phone[Phone] -. Tailscale .-> PVE[Proxmox host]
+    PVE -. one address only .-> C
+    subgraph LXC[Unprivileged container: noc]
+        C[Caddy: web page and HTTPS] --> B[Backend: login, data, checks]
+        B --> D[(SQLite database)]
+    end
+```
+
+Two Docker containers run inside one Proxmox container (LXC). Only Caddy can be reached from the network.
+
+## The steps
+
+| Step | What you do | Where |
+|---|---|---|
+| [1. Check the server](docs/01-check-the-server.md) | Pick a number and an address, and make sure there is room | Proxmox shell |
+| [2. Create the container](docs/02-create-the-container.md) | A small, separate Debian system | Proxmox shell |
+| [3. Install Docker](docs/03-install-docker.md) | From Docker's own package source | Inside the container |
+| [4. Start the dashboard](docs/04-start-the-dashboard.md) | Copy the files, make the secret key, create the account | PC, Proxmox, container |
+| [5. Certificate and remote access](docs/05-certificate-and-remote-access.md) | Remove the browser warning, reach it over Tailscale | PC, Proxmox |
+| [6. Prove that it works](docs/06-prove-it.md) | Test the security and a restart instead of trusting them | PC, container |
+| [7. Backups, updates and undo](docs/07-look-after-it.md) | Keep it healthy, go back, or remove it | Proxmox shell |
+
+Plan about an hour. Steps 1 to 4 have to be done in order.
+
+## How to read the commands
+
+- **Every block says where it runs.** The Proxmox shell and the inside of the container look almost the same, so check the name before the `#`: `root@pve` is the host, `root@noc` is the container.
+- **Values to replace** are at the top of step 1. The addresses here (`192.0.2.…`) are reserved for documentation and work nowhere.
+- **After each block** is what you should see. If you see something else, stop there. Going on usually hides the cause.
+
+## Security decisions
+
+| Decision | Why |
+|---|---|
+| Its own container | A break-in or a mistake stays apart from the Proxmox host and the other services |
+| Unprivileged | "root" inside the container is an ordinary user without rights on the host |
+| No open router ports | The login page shouldn't be reachable from the internet |
+| HTTPS at home too | Otherwise the password would cross the network readable |
+| Backend listens on `127.0.0.1` only | Nobody can go around Caddy |
+| No password for root in the container | There is nothing to guess. The way in is through the Proxmox host |
+| Real addresses, keys and accounts left out of this repository | It is public |
+
+## Results on my server
+
+| Step | Result |
+|---|---|
+| 1 to 7 | Not done yet |
+
+## What was tested before
+
+Most commands were run automatically, exactly as written here, in a real unprivileged Debian 13 container with Docker inside. The Proxmox commands (`pct`, `pveam` and so on) were replaced by stand-ins, so a real Proxmox host can still behave differently.
+
+| Tested this way | Not tested |
+|---|---|
+| Steps 1 to 4 in the Proxmox shell and the container | Everything in PowerShell |
+| Exporting the certificate | Trusting it in Windows, and Tailscale |
+| The checks in step 6, including the restart | Creating the account in the browser as part of this guide |
+| Making a dashboard backup | Going back to a snapshot, `vzdump`, updating Docker, and removing everything |
+
+Restoring a dashboard backup and resetting the password are tested separately, with the same commands, in the dashboard's own tests.
+
+## How I used AI
+
+The dashboard, these pages and the tests were written with an AI assistant, Claude Code. I decide what gets built and run the installation on the server myself. I'm using it to learn how each part works, and to be able to explain it.
+
+The dashboard's source code is private for now, so the install package in step 4 can only be downloaded by me. The rest of the guide applies to any Docker Compose project in an LXC.
