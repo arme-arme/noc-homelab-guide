@@ -181,3 +181,5 @@ apt-mark hold docker-ce docker-ce-cli containerd.io docker-compose-plugin
 3. Delete the container as in [step 2](02-create-the-container.md#undo).
 
 After that the server is as it was, apart from the downloaded template.
+
+Next: [8. First scan and monitoring](08-first-scan-and-monitoring.md)
