@@ -18,11 +18,22 @@ There are two different problems, and each needs its own answer:
 3. In the dashboard, open **Alerts**, then **Set up alerts**, then **Add ntfy**.
 4. Enter the server and the topic. `https://ntfy.sh` is the free public one.
 5. Under **Send**, keep **Warnings and critical alerts**, and choose **Add ntfy**.
-6. Choose **Send test**. The message has to arrive **on the phone**. The dashboard can only see that the ntfy server accepted it.
+6. Check that the channel is now **listed under Notifications** and shows **On**. If the list is empty, nothing was saved, and no message will ever be sent.
+7. Choose **Send test** next to it. The message has to arrive **on the phone**. The dashboard can only see that the ntfy server accepted it.
 
 **The topic is a password.** On the public server, everybody who knows it can read the messages and send false ones. Don't put it in a repository, a screenshot or a chat. The dashboard stores it encrypted and never shows it again.
 
 The messages contain names and addresses of devices, and the ntfy server can see them. If that bothers you, run your own ntfy server.
+
+### Which devices send a message
+
+With the rules the dashboard starts with, a device that goes offline raises an alert only if **I know and trust this device** is switched on for it, and only after 5 minutes. Otherwise every phone that leaves the house would send a message. So open the devices that matter, and check that switch. The router and the services have rules of their own.
+
+An alert on the dashboard's page isn't proof of a message. To test all of it, switch off a trusted device you can do without, and wait for the message on the phone.
+
+### What went wrong on my server
+
+A device went offline and the dashboard raised an alert, but my phone stayed silent. No topic had been saved in the dashboard, so it had nowhere to send the message. That is why step 6 above looks at the list first.
 
 ## Heartbeat
 
@@ -32,7 +43,7 @@ I use [Healthchecks.io](https://healthchecks.io), but any similar service works.
 
 1. Create an account there and add a check.
 2. Set the period to **1 minute** and the grace time to **5 minutes**. A restart or an update then doesn't raise an alarm.
-3. Choose how it should warn you. It must not depend on anything at home. Email or an app on a phone with mobile data is fine.
+3. Choose how it should warn you. It must not depend on anything at home. Email or an app on a phone with mobile data is fine. Send a test from there too, and check that it arrives.
 4. Copy the ping address of the check.
 5. In the dashboard, in **Set up alerts**, find **Heartbeat**. Paste the address into **Address to call** and choose **Save heartbeat**.
 
@@ -53,7 +64,7 @@ The message about the router can usually only be sent once the connection is bac
 
 | Failure | What to expect |
 |---|---|
-| One device or service | A message after the failed checks and the waiting time of its rule |
+| One device or service | A message after the failed checks and the waiting time of its rule. For a device, only if it is trusted |
 | Router or internet | A warning from the heartbeat service after about 6 minutes. The dashboard's own messages follow when the connection is back |
 | Server without power | A warning from the heartbeat service after about 6 minutes, and nothing from the dashboard |
 
