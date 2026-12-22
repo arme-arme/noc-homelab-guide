@@ -33,6 +33,8 @@ Two Docker containers run inside one Proxmox container (LXC). Only Caddy can be 
 | [8. First scan and monitoring](docs/08-first-scan-and-monitoring.md) | Find the devices at home and watch whether they answer | Browser |
 | [9. Messages and heartbeat](docs/09-messages-and-heartbeat.md) | Hear about a problem on the phone, even if the server itself fails | Browser, phone |
 | [10. Connect Proxmox, read-only](docs/10-connect-proxmox.md) | See the server and its containers in the dashboard | Proxmox shell, browser |
+| [11. Connect Tailscale, read-only](docs/11-connect-tailscale.md) | See the devices and routes of your Tailscale network | Browser |
+| [12. Protect the other logins](docs/12-protect-the-logins.md) | A second factor for Proxmox, and a password for the start page | Browser, phone |
 
 Plan about an hour. Steps 1 to 4 have to be done in order.
 
@@ -66,6 +68,8 @@ Plan about an hour. Steps 1 to 4 have to be done in order.
 | 8 | Done. Three scans, 5 minutes apart, got 11, 10 and 11 answers and found 11 devices, none of them twice. Scans now run every 30 minutes, and monitoring is on |
 | 9 | Done, after a first try without a [saved topic](docs/09-messages-and-heartbeat.md#what-went-wrong-on-my-server). A container was shut down as a test: the offline message came after 6 minutes, and the online message within about a minute of starting it again. With only the dashboard's backend stopped, the heartbeat service warned my phone too. **Not tested:** a failure of the router, the internet connection or the whole server |
 | 10 | Connected. The dashboard lists all five containers of the server |
+| 11 | Connected |
+| 12 | Done. Proxmox asks for the second factor, tested in a private window. Homepage asks for its password. **Not tested:** a login with a recovery key, and removing the second factor in the shell |
 
 ## What was tested before
 

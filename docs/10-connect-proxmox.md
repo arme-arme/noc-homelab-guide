@@ -74,3 +74,5 @@ Remove the connection in the dashboard, then delete the user. Its token goes wit
 ```bash
 pveum user delete noc@pve
 ```
+
+Next: [11. Connect Tailscale, read-only](11-connect-tailscale.md)
